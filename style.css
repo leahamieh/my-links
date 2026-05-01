@@ -1,0 +1,107 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* This sets your background image */
+    background: url('background.jpg') no-repeat center center fixed;
+    background-size: cover;
+    position: relative;
+}
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    /* This creates the transparency to black gradient */
+    background: linear-gradient(
+        to bottom, 
+        rgba(0, 0, 0, 0.2) 0%,   /* Slightly dark at top */
+        rgba(0, 0, 0, 0.6) 50%,  /* Darker in middle */
+        rgba(0, 0, 0, 1) 100%    /* Total black at bottom */
+    );
+    z-index: 1;
+}
+
+.container {
+   text-align: center;
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+    position: relative; /* Brings content above the dark overlay */
+    z-index: 2;
+}
+
+/* Profile Picture Styling */
+.profile-pic {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%; /* Makes it a circle */
+    object-fit: cover;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    margin-bottom: 15px;
+}
+
+
+    h1 {
+    font-size: 1.8rem;
+    color: #ffffff; /* This makes the text pure white */
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7); /* Adds a shadow so it glows against the photo */
+    margin-bottom: 30px;
+    font-weight: bold;
+    position: relative;
+    z-index: 3; /* Ensures it stays in front of the background overlay */
+}
+
+
+/* Link Button Styling */
+.links {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.link-card {
+    background: white;
+    color: #333;
+    text-decoration: none;
+    padding: 15px;
+    border-radius: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease; /* Smooth transition for the move */
+}
+
+/* The Movement Effect */
+.link-card:hover {
+    transform: translateY(-5px); /* Moves up slightly when tapped/hovered */
+    background-color: #fafafa;
+}
+
+/* Icon size */
+.link-card i {
+    font-size: 1.2rem;
+}
+/* Special styling for the TikTok icon only */
+.fa-tiktok {
+    text-shadow: 2px 0px #EE1D52, -2px 0px #69C9D0;
+    color: black;
+}
